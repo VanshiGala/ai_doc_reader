@@ -1,14 +1,13 @@
-import faiss
-import numpy as np
+import faiss#facebook ai similarity search lib 
+import numpy as np#converting embeddings into req float32 array
 
 dimension = 384  # depends on embedding model
-index = faiss.IndexFlatL2(dimension)
+index = faiss.IndexFlatL2(dimension)#brute force searching
 
-documents = ["FastAPI is a modern web framework.",
-    "RAG stands for Retrieval Augmented Generation."]
+documents = []
 embeddings = []
 
-def add_documents(docs, embed_function):
+def add_documents(docs, embed_function):#takes list of strings
     global documents, embeddings
     for doc in docs:
         vector = embed_function(doc)
